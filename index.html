@@ -25,6 +25,8 @@
 <link rel="preload" as="image" href="assets/hero-960.webp" imagesrcset="assets/hero-640.webp 640w, assets/hero-960.webp 960w, assets/hero-1144.webp 1144w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/barlow-condensed-700.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/barlow-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/barlow-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/barlow-700.woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -97,6 +99,10 @@
 @font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(assets/barlow-700.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(assets/barlow-condensed-600.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(assets/barlow-condensed-700.woff2) format("woff2")}
+/* Fallbacks com metricas ajustadas: enquanto a fonte local carrega, o texto
+   ocupa quase a mesma largura/altura e nao desloca o layout (CLS do hero). */
+@font-face{font-family:"Barlow Fallback";src:local("Arial"),local("Helvetica Neue"),local("Roboto"),local("Liberation Sans");font-weight:400 700;size-adjust:91%;ascent-override:100%;descent-override:20%;line-gap-override:0%}
+@font-face{font-family:"Barlow Condensed Fallback";src:local("Arial Narrow"),local("Roboto Condensed"),local("Liberation Sans Narrow");font-weight:600 700;size-adjust:90%;ascent-override:100%;descent-override:20%;line-gap-override:0%}
 :root{
   --bg:#0b0908; --bg2:#141110; --card:#1a1614; --line:#2c2521;
   --ink:#f5efe9; --muted:#c9bcb0; --faint:#b3a294;
@@ -107,7 +113,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55;
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Barlow","Barlow Fallback",system-ui,sans-serif;font-size:17px;line-height:1.55;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 img{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:3px}
@@ -118,7 +124,7 @@ section[id],header[id]{scroll-margin-top:84px}
   font-weight:700;padding:12px 20px;border-radius:0 0 12px 12px;text-decoration:none;transition:top .15s}
 .skip-link:focus{top:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;text-transform:uppercase;line-height:.98;letter-spacing:.01em;margin:0}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow","Roboto Condensed",sans-serif;text-transform:uppercase;line-height:.98;letter-spacing:.01em;margin:0}
 h2{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;overflow-wrap:break-word}
 #instagram h2 em{overflow-wrap:anywhere}
 h2 em{font-style:normal;color:var(--accent)}
@@ -241,7 +247,9 @@ button.video-main{display:block;width:100%;padding:0;border:0;cursor:pointer;tex
 /* musicos */
 .members{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
 .member{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.member img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:center 22%}
+/* Todas na mesma proporcao quadrada da foto do Guilherme (720x720):
+   Tobias e Luc (720x792) sao recortados pelo object-fit, sem ficar mais altos. */
+.member img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 22%}
 .member-body{padding:24px}
 .member .role{color:var(--accent);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}
 .member h3{font-size:2.1rem;font-weight:700;margin:4px 0 10px}
@@ -255,7 +263,9 @@ button.video-main{display:block;width:100%;padding:0;border:0;cursor:pointer;tex
 .stage-list li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}
 .stage-list li small{display:block;color:var(--faint);font-weight:400}
 .stage-photo{border-radius:var(--radius);overflow:hidden;position:relative}
-.stage-photo img{width:100%;min-height:460px;object-fit:cover}
+/* Foto do camarim e quadrada (900x900) com os tres nas pontas do quadro:
+   manter a proporcao nativa, sem altura minima, para nao cortar as laterais. */
+.stage-photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center}
 .stage-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 16px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.94) 58%)}
 /* instagram */
 .ig-head{display:flex;flex-wrap:wrap;align-items:end;gap:20px;justify-content:space-between}
@@ -586,7 +596,7 @@ footer{overflow-x:clip;padding:44px 0 110px;border-top:1px solid var(--line);col
         </div>
       </article>
       <article class="member">
-        <img src="assets/tobias.webp" alt="Tobias Mazzotti tocando bateria ao vivo" loading="lazy" fetchpriority="low" width="720" height="792" decoding="async">
+        <img src="assets/tobias.webp" alt="Tobias Mazzotti tocando bateria ao vivo" loading="lazy" fetchpriority="low" width="720" height="720" decoding="async">
         <div class="member-body">
           <p class="role">Bateria e vocal</p>
           <h3>Tobias Mazzotti</h3>
@@ -595,7 +605,7 @@ footer{overflow-x:clip;padding:44px 0 110px;border-top:1px solid var(--line);col
         </div>
       </article>
       <article class="member">
-        <img src="assets/luc.webp" alt="Luc Andrighetto tocando baixo ao vivo" loading="lazy" fetchpriority="low" width="720" height="792" decoding="async">
+        <img src="assets/luc.webp" alt="Luc Andrighetto tocando baixo ao vivo" loading="lazy" fetchpriority="low" width="720" height="720" decoding="async">
         <div class="member-body">
           <p class="role">Baixo e vocal</p>
           <h3>Luc Andrighetto</h3>
